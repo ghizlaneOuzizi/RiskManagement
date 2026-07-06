@@ -1,54 +1,68 @@
 {
-	"name": "RiskManagement",
-	"version": "1.0.0",
-	"dependencies": {
-		"@cap-js/hana": "^2",
-		"@sap-cloud-sdk/connectivity": "^4",
-		"@sap-cloud-sdk/http-client": "^4",
-		"@sap-cloud-sdk/resilience": "^4",
-		"@sap/cds": "^9"
-	},
-	"devDependencies": {
-		"@cap-js/sqlite": "^2.4",
-		"@sap/dev-cap-tools": "^1.31.0",
-		"@types/node": "^26.1.0",
-		"cds-plugin-ui5": "^0.17.0",
-		"typescript": "^5.9.3"
-	},
-	"scripts": {
-		"start": "cds-serve",
-		"watch-riskmanagement": "cds watch --open riskmanagement/webapp/index.html?sap-ui-xx-viewCache=false"
-	},
-	"private": true,
-	"cds": {
-		"requires": {
-			"auth": {
-               "kind": "mocked",
-               "users": {
-               "admin": {
-                 "password": "admin",
-                 "roles": ["Admin"]
-                },
-               "manager": {
-                 "password": "manager",
-                 "roles": ["Manager"]
-                },
-                "viewer": {
-                  "password": "viewer",
-                  "roles": ["Viewer"]
-                },
-                "*": false
-          }},
-			"API_BUSINESS_PARTNER": {
-				"kind": "odata-v2",
-				"model": "srv/external/API_BUSINESS_PARTNER"
-			}
-		}
-	},
-	"workspaces": [
-		"app/*"
-	],
-	"sapux": [
-		"app/riskmanagement"
-	]
+  "name": "RiskManagement",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "@sap/dev-cap-tools": "^1.31.0",
+    "@types/node": "^26.1.0",
+    "cds-plugin-ui5": "^0.17.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-riskmanagement": "cds watch --open riskmanagement/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "Admin"
+            ]
+          },
+          "manager": {
+            "password": "manager",
+            "roles": [
+              "Manager"
+            ]
+          },
+          "viewer": {
+            "password": "viewer",
+            "roles": [
+              "Viewer"
+            ]
+          },
+          "*": false
+        }
+      },
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BUSINESS_PARTNER"
+      },
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/riskmanagement"
+  ]
 }
